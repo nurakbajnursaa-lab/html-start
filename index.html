@@ -1,0 +1,210 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML START - Учимся создавать сайты</title>
+
+    <style>
+        /* Общий дизайн сайта */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f4ff;
+            margin: 0;
+            color: #26324a;
+        }
+
+        /* Верхняя часть сайта */
+        header {
+            background-color: #5267d9;
+            color: white;
+            text-align: center;
+            padding: 30px;
+        }
+
+        /* Меню сайта */
+        nav {
+            background-color: #3549a8;
+            padding: 15px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 15px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #ffd966;
+        }
+
+        /* Основные блоки */
+        section {
+            background-color: white;
+            margin: 25px auto;
+            padding: 25px;
+            max-width: 850px;
+            border-radius: 12px;
+        }
+
+        h2 {
+            color: #5267d9;
+        }
+
+        /* Примеры кода */
+        pre {
+            background-color: #222b45;
+            color: #a8f0c6;
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+        }
+
+        /* Кнопки */
+        button {
+            background-color: #5267d9;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 7px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background-color: #3549a8;
+        }
+
+        /* Поле для написания кода */
+        textarea {
+            width: 100%;
+            height: 120px;
+            box-sizing: border-box;
+            padding: 12px;
+            font-size: 15px;
+            border: 2px solid #5267d9;
+            border-radius: 8px;
+        }
+
+        /* Окно результата */
+        iframe {
+            width: 100%;
+            height: 150px;
+            border: 2px solid #5267d9;
+            border-radius: 8px;
+            background-color: white;
+        }
+
+        /* Нижняя часть сайта */
+        footer {
+            text-align: center;
+            background-color: #3549a8;
+            color: white;
+            padding: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>HTML START</h1>
+        <p>Твой первый шаг в мир создания сайтов!</p>
+    </header>
+
+    <nav>
+        <a href="#about">О HTML</a>
+        <a href="#tags">Теги</a>
+        <a href="#practice">Практика</a>
+        <a href="#quiz">Тест</a>
+    </nav>
+
+    <section id="about">
+        <h2>Что такое HTML?</h2>
+        <p>
+            HTML — это язык разметки, который используется
+            для создания структуры веб-страниц.
+        </p>
+        <p>
+            С помощью HTML можно добавлять заголовки,
+            текст, изображения, ссылки и другие элементы.
+        </p>
+    </section>
+
+    <section id="tags">
+        <h2>Основные HTML-теги</h2>
+
+        <p><b>&lt;h1&gt;</b> — главный заголовок.</p>
+        <p><b>&lt;p&gt;</b> — обычный текстовый абзац.</p>
+        <p><b>&lt;img&gt;</b> — добавляет изображение.</p>
+        <p><b>&lt;a&gt;</b> — создаёт ссылку.</p>
+        <p><b>&lt;button&gt;</b> — создаёт кнопку.</p>
+
+        <h3>Пример HTML-кода:</h3>
+
+        <pre>
+&lt;h1&gt;Привет!&lt;/h1&gt;
+&lt;p&gt;Я учусь создавать сайты.&lt;/p&gt;
+        </pre>
+    </section>
+
+    <section id="practice">
+        <h2>Попробуй сам!</h2>
+        <p>Напиши HTML-код в поле ниже и нажми кнопку.</p>
+
+        <textarea id="code">
+<h1>Привет, мир!</h1>
+<p>Это мой первый сайт!</p>
+        </textarea>
+
+        <br>
+
+        <button onclick="showCode()">Показать результат</button>
+
+        <h3>Результат:</h3>
+        <iframe id="result"></iframe>
+    </section>
+
+    <section id="quiz">
+        <h2>Проверь свои знания!</h2>
+
+        <p>1. Какой тег используется для создания абзаца?</p>
+
+        <button onclick="checkAnswer('wrong')">&lt;h1&gt;</button>
+        <button onclick="checkAnswer('correct')">&lt;p&gt;</button>
+        <button onclick="checkAnswer('wrong')">&lt;img&gt;</button>
+
+        <p id="answer"></p>
+    </section>
+
+    <footer>
+        <p>HTML START | Учись. Практикуйся. Создавай!</p>
+        <p>Учебный проект ученика 10 класса</p>
+    </footer>
+
+    <script>
+        // Функция для отображения написанного HTML-кода
+        function showCode() {
+            let code = document.getElementById("code").value;
+            document.getElementById("result").srcdoc = code;
+        }
+
+        // Функция для проверки ответа в тесте
+        function checkAnswer(choice) {
+            let message = document.getElementById("answer");
+
+            if (choice === "correct") {
+                message.innerHTML = "Правильно! Молодец!";
+                message.style.color = "green";
+            } else {
+                message.innerHTML = "Неправильно. Попробуй ещё раз!";
+                message.style.color = "red";
+            }
+        }
+    </script>
+
+</body>
+</html>
