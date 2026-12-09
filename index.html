@@ -1,39 +1,56 @@
 
 <!DOCTYPE html>
 <html lang="ru">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HTML START - Учимся создавать сайты</title>
+    <title>HTML START | Учимся создавать сайты</title>
 
     <style>
-        /* Общий дизайн сайта */
+        /* 1. ОБЩИЙ ДИЗАЙН */
+
+        * {
+            box-sizing: border-box;
+        }
+
         body {
             font-family: Arial, sans-serif;
             background-color: #f0f4ff;
-            margin: 0;
             color: #26324a;
+            margin: 0;
         }
 
-        /* Верхняя часть сайта */
+        /* 2. ВЕРХНЯЯ ЧАСТЬ */
+
         header {
             background-color: #5267d9;
             color: white;
             text-align: center;
-            padding: 30px;
+            padding: 40px 20px;
         }
 
-        /* Меню сайта */
+        header h1 {
+            font-size: 38px;
+            margin: 0;
+        }
+
+        header p {
+            font-size: 17px;
+        }
+
+        /* 3. МЕНЮ */
+
         nav {
             background-color: #3549a8;
-            padding: 15px;
+            padding: 16px;
             text-align: center;
         }
 
         nav a {
             color: white;
             text-decoration: none;
-            margin: 15px;
+            margin: 12px;
             font-weight: bold;
         }
 
@@ -41,12 +58,13 @@
             color: #ffd966;
         }
 
-        /* Основные блоки */
+        /* 4. ОСНОВНЫЕ БЛОКИ */
+
         section {
             background-color: white;
+            max-width: 900px;
             margin: 25px auto;
             padding: 25px;
-            max-width: 850px;
             border-radius: 12px;
         }
 
@@ -54,7 +72,12 @@
             color: #5267d9;
         }
 
-        /* Примеры кода */
+        h3 {
+            color: #3549a8;
+        }
+
+        /* 5. ПРИМЕРЫ КОДА */
+
         pre {
             background-color: #222b45;
             color: #a8f0c6;
@@ -63,7 +86,45 @@
             overflow-x: auto;
         }
 
-        /* Кнопки */
+        code {
+            background-color: #edf0ff;
+            padding: 3px 6px;
+            border-radius: 4px;
+        }
+
+        /* 6. ТАБЛИЦЫ */
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            border: 1px solid #cbd2ed;
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #5267d9;
+            color: white;
+        }
+
+        /* 7. ИЗОБРАЖЕНИЯ И МЕДИА */
+
+        img {
+            max-width: 100%;
+            border-radius: 10px;
+        }
+
+        video, audio {
+            max-width: 100%;
+            margin-top: 10px;
+        }
+
+        /* 8. КНОПКИ */
+
         button {
             background-color: #5267d9;
             color: white;
@@ -71,140 +132,690 @@
             padding: 12px 20px;
             border-radius: 7px;
             cursor: pointer;
-            margin-top: 10px;
+            margin: 5px;
         }
 
         button:hover {
             background-color: #3549a8;
         }
 
-        /* Поле для написания кода */
+        /* 9. РЕДАКТОР КОДА */
+
         textarea {
             width: 100%;
-            height: 120px;
-            box-sizing: border-box;
+            height: 150px;
             padding: 12px;
             font-size: 15px;
             border: 2px solid #5267d9;
             border-radius: 8px;
+            resize: vertical;
         }
 
-        /* Окно результата */
         iframe {
             width: 100%;
-            height: 150px;
+            height: 180px;
             border: 2px solid #5267d9;
             border-radius: 8px;
             background-color: white;
         }
 
-        /* Нижняя часть сайта */
+        /* 10. БЛОЧНАЯ ВЁРСТКА */
+
+        .container {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .box {
+            flex: 1;
+            min-width: 180px;
+            background-color: #e5eaff;
+            padding: 20px;
+            border: 2px solid #5267d9;
+            border-radius: 10px;
+        }
+
+        /* 11. НИЖНЯЯ ЧАСТЬ */
+
         footer {
-            text-align: center;
             background-color: #3549a8;
             color: white;
-            padding: 20px;
+            text-align: center;
+            padding: 25px;
         }
+
+        /* 12. АДАПТАЦИЯ ДЛЯ ТЕЛЕФОНОВ */
+
+        @media (max-width: 600px) {
+            nav a {
+                display: inline-block;
+                margin: 7px;
+            }
+
+            section {
+                margin: 15px;
+                padding: 18px;
+            }
+
+            header h1 {
+                font-size: 29px;
+            }
+        }
+
     </style>
 </head>
 
 <body>
 
+    <!-- ГЛАВНЫЙ ЗАГОЛОВОК -->
+
     <header>
         <h1>HTML START</h1>
-        <p>Твой первый шаг в мир создания сайтов!</p>
+        <p>Learn HTML from zero!</p>
+        <p>Твой первый шаг в мир создания сайтов</p>
     </header>
 
+
+    <!-- НАВИГАЦИОННОЕ МЕНЮ -->
+
     <nav>
-        <a href="#about">О HTML</a>
-        <a href="#tags">Теги</a>
+        <a href="#structure">Структура</a>
+        <a href="#text">Текст</a>
+        <a href="#attributes">Атрибуты</a>
+        <a href="#links">Ссылки</a>
+        <a href="#media">Мультимедиа</a>
+        <a href="#tables">Таблицы</a>
+        <a href="#css">CSS</a>
         <a href="#practice">Практика</a>
         <a href="#quiz">Тест</a>
     </nav>
 
-    <section id="about">
-        <h2>Что такое HTML?</h2>
+
+    <!-- УРОК 1: СТРУКТУРА HTML -->
+
+    <section id="structure">
+
+        <h2>1. Структура HTML-документа</h2>
+
         <p>
-            HTML — это язык разметки, который используется
-            для создания структуры веб-страниц.
+            HTML (HyperText Markup Language) — язык разметки,
+            который используется для создания структуры веб-страниц.
         </p>
-        <p>
-            С помощью HTML можно добавлять заголовки,
-            текст, изображения, ссылки и другие элементы.
-        </p>
-    </section>
 
-    <section id="tags">
-        <h2>Основные HTML-теги</h2>
-
-        <p><b>&lt;h1&gt;</b> — главный заголовок.</p>
-        <p><b>&lt;p&gt;</b> — обычный текстовый абзац.</p>
-        <p><b>&lt;img&gt;</b> — добавляет изображение.</p>
-        <p><b>&lt;a&gt;</b> — создаёт ссылку.</p>
-        <p><b>&lt;button&gt;</b> — создаёт кнопку.</p>
-
-        <h3>Пример HTML-кода:</h3>
+        <p>Каждый HTML-документ имеет основную структуру:</p>
 
         <pre>
-&lt;h1&gt;Привет!&lt;/h1&gt;
-&lt;p&gt;Я учусь создавать сайты.&lt;/p&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+    &lt;head&gt;
+        &lt;title&gt;Мой сайт&lt;/title&gt;
+    &lt;/head&gt;
+
+    &lt;body&gt;
+        &lt;h1&gt;Привет!&lt;/h1&gt;
+    &lt;/body&gt;
+&lt;/html&gt;
         </pre>
+
+        <h3>Для чего нужны основные элементы?</h3>
+
+        <ul>
+            <li><b>DOCTYPE</b> — указывает, что используется HTML5.</li>
+            <li><b>html</b> — начало HTML-документа.</li>
+            <li><b>head</b> — содержит информацию о странице.</li>
+            <li><b>title</b> — название вкладки браузера.</li>
+            <li><b>body</b> — видимое содержимое сайта.</li>
+        </ul>
+
     </section>
 
-    <section id="practice">
-        <h2>Попробуй сам!</h2>
-        <p>Напиши HTML-код в поле ниже и нажми кнопку.</p>
 
-        <textarea id="code">
-<h1>Привет, мир!</h1>
-<p>Это мой первый сайт!</p>
-        </textarea>
+    <!-- УРОК 2: ЗАГОЛОВКИ И ТЕКСТ -->
+
+    <section id="text">
+
+        <h2>2. Заголовки и форматирование текста</h2>
+
+        <p>
+            HTML предлагает разные теги для создания заголовков,
+            абзацев и форматирования текста.
+        </p>
+
+        <h3>Заголовки</h3>
+
+        <p>Для заголовков используются теги от h1 до h6.</p>
+
+        <pre>
+&lt;h1&gt;Главный заголовок&lt;/h1&gt;
+&lt;h2&gt;Заголовок второго уровня&lt;/h2&gt;
+&lt;h3&gt;Заголовок третьего уровня&lt;/h3&gt;
+        </pre>
+
+        <h1>Пример H1</h1>
+        <h2>Пример H2</h2>
+        <h3>Пример H3</h3>
+
+        <h3>Форматирование текста</h3>
+
+        <p><b>Жирный текст — тег b</b></p>
+        <p><strong>Важный текст — тег strong</strong></p>
+        <p><i>Курсив — тег i</i></p>
+        <p><em>Выделенный курсив — тег em</em></p>
+        <p><u>Подчёркнутый текст — тег u</u></p>
+        <p><mark>Выделенный текст — тег mark</mark></p>
+        <p><del>Удалённый текст — тег del</del></p>
+
+        <h3>Форматирование абзацев</h3>
+
+        <pre>
+&lt;p&gt;Обычный абзац текста.&lt;/p&gt;
+
+&lt;br&gt; — перенос строки.
+
+&lt;hr&gt; — горизонтальная линия.
+
+&lt;pre&gt;Текст с сохранением пробелов.&lt;/pre&gt;
+        </pre>
+
+        <p>Это первый абзац.</p>
+        <p>Это второй абзац.</p>
+
+        <p>Первая строка.<br>Вторая строка.</p>
+
+        <hr>
+
+        <p>Горизонтальная линия разделяет содержимое.</p>
+
+    </section>
+
+
+    <!-- УРОК 3: АТРИБУТЫ -->
+
+    <section id="attributes">
+
+        <h2>3. Атрибуты HTML</h2>
+
+        <p>
+            Атрибут — это дополнительная информация,
+            которая указывается внутри открывающего HTML-тега.
+        </p>
+
+        <p>Например:</p>
+
+        <pre>
+&lt;a href="https://google.com"&gt;
+    Перейти в Google
+&lt;/a&gt;
+
+&lt;img src="photo.jpg" alt="Моя фотография"&gt;
+        </pre>
+
+        <h3>Популярные атрибуты</h3>
+
+        <table>
+            <tr>
+                <th>Атрибут</th>
+                <th>Значение</th>
+            </tr>
+
+            <tr>
+                <td>id</td>
+                <td>Уникальное имя элемента.</td>
+            </tr>
+
+            <tr>
+                <td>class</td>
+                <td>Объединяет элементы для общего оформления.</td>
+            </tr>
+
+            <tr>
+                <td>href</td>
+                <td>Указывает адрес ссылки.</td>
+            </tr>
+
+            <tr>
+                <td>src</td>
+                <td>Указывает путь к изображению или медиафайлу.</td>
+            </tr>
+
+            <tr>
+                <td>alt</td>
+                <td>Альтернативное описание изображения.</td>
+            </tr>
+
+            <tr>
+                <td>width</td>
+                <td>Задаёт ширину элемента.</td>
+            </tr>
+        </table>
+
+        <p>
+            Например, в теге
+            <code>&lt;img src="photo.jpg" alt="Фото"&gt;</code>
+            атрибут src указывает путь к изображению,
+            а alt содержит его описание.
+        </p>
+
+    </section>
+
+
+    <!-- УРОК 4: ГИПЕРССЫЛКИ -->
+
+    <section id="links">
+
+        <h2>4. Гиперссылки</h2>
+
+        <p>
+            Гиперссылка позволяет перейти на другую страницу
+            или определённый раздел сайта.
+        </p>
+
+        <h3>Внешняя ссылка</h3>
+
+        <pre>
+&lt;a href="https://www.google.com"&gt;
+    Открыть Google
+&lt;/a&gt;
+        </pre>
+
+        <p>
+            <a href="https://www.google.com" target="_blank" rel="noopener">
+                Перейти на Google
+            </a>
+        </p>
+
+        <h3>Внутренняя ссылка</h3>
+
+        <pre>
+&lt;a href="#structure"&gt;
+    Перейти к структуре HTML
+&lt;/a&gt;
+        </pre>
+
+        <p>
+            <a href="#structure">Вернуться к первому уроку</a>
+        </p>
+
+        <p>
+            Атрибут target="_blank" открывает ссылку в новой вкладке.
+        </p>
+
+    </section>
+
+
+    <!-- УРОК 5: МУЛЬТИМЕДИА -->
+
+    <section id="media">
+
+        <h2>5. Мультимедиа в HTML</h2>
+
+        <p>
+            Мультимедиа позволяет добавлять на веб-страницы
+            изображения, аудио и видео.
+        </p>
+
+        <h3>Изображения — тег img</h3>
+
+        <pre>
+&lt;img src="photo.jpg"
+     alt="Описание изображения"
+     width="300"&gt;
+        </pre>
+
+        <p>
+            Атрибут src указывает путь к изображению,
+            alt описывает его, а width задаёт ширину.
+        </p>
+
+        <h3>Аудио — тег audio</h3>
+
+        <pre>
+&lt;audio controls&gt;
+    &lt;source src="music.mp3" type="audio/mpeg"&gt;
+&lt;/audio&gt;
+        </pre>
+
+        <p>Атрибут controls добавляет кнопки управления аудио.</p>
+
+        <h3>Видео — тег video</h3>
+
+        <pre>
+&lt;video width="400" controls&gt;
+    &lt;source src="video.mp4" type="video/mp4"&gt;
+&lt;/video&gt;
+        </pre>
+
+        <p>Атрибут controls позволяет запускать и останавливать видео.</p>
+
+        <h3>Правила авторского права</h3>
+
+        <ul>
+            <li>Используй собственные фотографии и видео.</li>
+            <li>Проверяй лицензию скачиваемых материалов.</li>
+            <li>Указывай автора и источник, если этого требует лицензия.</li>
+            <li>Не используй чужую музыку без разрешения.</li>
+        </ul>
+
+        <p>
+            Для примеров можно использовать собственные файлы
+            или материалы с лицензией Creative Commons.
+        </p>
+
+    </section>
+
+
+    <!-- УРОК 6: ТАБЛИЦЫ -->
+
+    <section id="tables">
+
+        <h2>6. HTML-таблицы</h2>
+
+        <p>
+            Таблицы помогают организовать информацию
+            в строки и столбцы.
+        </p>
+
+        <h3>Основные теги таблицы</h3>
+
+        <ul>
+            <li><b>table</b> — создаёт таблицу.</li>
+            <li><b>tr</b> — создаёт строку.</li>
+            <li><b>th</b> — создаёт заголовочную ячейку.</li>
+            <li><b>td</b> — создаёт обычную ячейку.</li>
+        </ul>
+
+        <h3>Пример таблицы</h3>
+
+        <pre>
+&lt;table&gt;
+    &lt;tr&gt;
+        &lt;th&gt;Язык&lt;/th&gt;
+        &lt;th&gt;Назначение&lt;/th&gt;
+    &lt;/tr&gt;
+
+    &lt;tr&gt;
+        &lt;td&gt;HTML&lt;/td&gt;
+        &lt;td&gt;Структура&lt;/td&gt;
+    &lt;/tr&gt;
+&lt;/table&gt;
+        </pre>
+
+        <h3>Результат:</h3>
+
+        <table>
+            <tr>
+                <th>Язык</th>
+                <th>Назначение</th>
+            </tr>
+
+            <tr>
+                <td>HTML</td>
+                <td>Структура сайта</td>
+            </tr>
+
+            <tr>
+                <td>CSS</td>
+                <td>Дизайн сайта</td>
+            </tr>
+
+            <tr>
+                <td>JavaScript</td>
+                <td>Интерактивность</td>
+            </tr>
+        </table>
+
+    </section>
+
+
+    <!-- УРОК 7: CSS -->
+
+    <section id="css">
+
+        <h2>7. CSS — оформление веб-страницы</h2>
+
+        <p>
+            CSS (Cascading Style Sheets) — язык,
+            который отвечает за внешний вид веб-страницы.
+        </p>
+
+        <h3>Пример CSS</h3>
+
+        <pre>
+h1 {
+    color: blue;
+    font-size: 30px;
+    text-align: center;
+}
+        </pre>
+
+        <p>В этом примере:</p>
+
+        <ul>
+            <li>color — меняет цвет текста.</li>
+            <li>font-size — меняет размер текста.</li>
+            <li>text-align — задаёт расположение текста.</li>
+        </ul>
+
+        <h3>CSS Box Model — блочная модель</h3>
+
+        <p>
+            Каждый HTML-элемент можно представить
+            как прямоугольный блок.
+        </p>
+
+        <pre>
+.box {
+    margin: 20px;
+    border: 2px solid blue;
+    padding: 15px;
+}
+        </pre>
+
+        <ul>
+            <li><b>Content</b> — содержимое блока.</li>
+            <li><b>Padding</b> — внутренний отступ.</li>
+            <li><b>Border</b> — граница блока.</li>
+            <li><b>Margin</b> — внешний отступ.</li>
+        </ul>
+
+        <h3>Пример блочной вёрстки</h3>
+
+        <div class="container">
+
+            <div class="box">
+                <h3>Блок 1</h3>
+                <p>HTML создаёт структуру.</p>
+            </div>
+
+            <div class="box">
+                <h3>Блок 2</h3>
+                <p>CSS добавляет дизайн.</p>
+            </div>
+
+            <div class="box">
+                <h3>Блок 3</h3>
+                <p>JavaScript добавляет функции.</p>
+            </div>
+
+        </div>
+
+        <p>
+            Свойство display: flex позволяет размещать
+            блоки рядом друг с другом.
+        </p>
+
+        <p>
+            Свойство flex-wrap: wrap переносит блоки
+            на новую строку, если не хватает места.
+        </p>
+
+    </section>
+
+
+    <!-- УРОК 8: ПРАКТИКА -->
+
+    <section id="practice">
+
+        <h2>8. Попробуй создать свой сайт!</h2>
+
+        <p>
+            Напиши собственный HTML-код в поле ниже.
+            Нажми кнопку, чтобы увидеть результат.
+        </p>
+
+        <textarea id="code"><h1>Привет, мир!</h1>
+<p>Я учусь создавать сайты с HTML START.</p>
+<strong>Это мой первый проект!</strong></textarea>
 
         <br>
 
         <button onclick="showCode()">Показать результат</button>
 
-        <h3>Результат:</h3>
-        <iframe id="result"></iframe>
+        <h3>Твой результат:</h3>
+
+        <iframe id="result" title="Предпросмотр HTML-кода"
+                sandbox></iframe>
+
     </section>
+
+
+    <!-- УРОК 9: ТЕСТ -->
 
     <section id="quiz">
-        <h2>Проверь свои знания!</h2>
 
-        <p>1. Какой тег используется для создания абзаца?</p>
+        <h2>9. Проверь свои знания!</h2>
 
-        <button onclick="checkAnswer('wrong')">&lt;h1&gt;</button>
-        <button onclick="checkAnswer('correct')">&lt;p&gt;</button>
-        <button onclick="checkAnswer('wrong')">&lt;img&gt;</button>
+        <p>1. Какой тег создаёт главный заголовок?</p>
 
-        <p id="answer"></p>
+        <button onclick="checkAnswer(1, 'wrong')">&lt;p&gt;</button>
+        <button onclick="checkAnswer(1, 'correct')">&lt;h1&gt;</button>
+        <button onclick="checkAnswer(1, 'wrong')">&lt;img&gt;</button>
+
+        <p id="answer1"></p>
+
+        <hr>
+
+        <p>2. Для чего используется CSS?</p>
+
+        <button onclick="checkAnswer(2, 'correct')">Для оформления сайта</button>
+        <button onclick="checkAnswer(2, 'wrong')">Для создания текста</button>
+        <button onclick="checkAnswer(2, 'wrong')">Для хранения файлов</button>
+
+        <p id="answer2"></p>
+
+        <hr>
+
+        <p>3. Какой тег используется для изображения?</p>
+
+        <button onclick="checkAnswer(3, 'wrong')">&lt;p&gt;</button>
+        <button onclick="checkAnswer(3, 'wrong')">&lt;h1&gt;</button>
+        <button onclick="checkAnswer(3, 'correct')">&lt;img&gt;</button>
+
+        <p id="answer3"></p>
+
+        <hr>
+
+        <p>4. Какой атрибут указывает адрес ссылки?</p>
+
+        <button onclick="checkAnswer(4, 'correct')">href</button>
+        <button onclick="checkAnswer(4, 'wrong')">color</button>
+        <button onclick="checkAnswer(4, 'wrong')">font</button>
+
+        <p id="answer4"></p>
+
+        <hr>
+
+        <p>5. Какой тег создаёт строку таблицы?</p>
+
+        <button onclick="checkAnswer(5, 'wrong')">&lt;td&gt;</button>
+        <button onclick="checkAnswer(5, 'correct')">&lt;tr&gt;</button>
+        <button onclick="checkAnswer(5, 'wrong')">&lt;th&gt;</button>
+
+        <p id="answer5"></p>
+
+        <h3 id="score">Твой результат: 0 / 5</h3>
+
     </section>
 
+
+    <!-- НИЖНЯЯ ЧАСТЬ САЙТА -->
+
     <footer>
-        <p>HTML START | Учись. Практикуйся. Создавай!</p>
-        <p>Учебный проект ученика 10 класса</p>
+
+        <h3>HTML START</h3>
+
+        <p>Учись. Практикуйся. Создавай!</p>
+
+        <p>Образовательный проект ученика 10 класса.</p>
+
     </footer>
 
+
+    <!-- JAVASCRIPT -->
+
     <script>
-        // Функция для отображения написанного HTML-кода
+
+        // Функция для показа HTML-кода
+
         function showCode() {
+
             let code = document.getElementById("code").value;
+
             document.getElementById("result").srcdoc = code;
+
         }
 
-        // Функция для проверки ответа в тесте
-        function checkAnswer(choice) {
-            let message = document.getElementById("answer");
+
+        // Сохраняем количество правильных ответов
+
+        let correctAnswers = 0;
+
+        let answeredQuestions = [];
+
+
+        // Функция проверки ответов
+
+        function checkAnswer(number, choice) {
+
+            let message = document.getElementById("answer" + number);
+
+            // Не разрешаем отвечать на один вопрос несколько раз
+
+            if (answeredQuestions.includes(number)) {
+                return;
+            }
+
+            answeredQuestions.push(number);
 
             if (choice === "correct") {
+
                 message.innerHTML = "Правильно! Молодец!";
+
                 message.style.color = "green";
+
+                correctAnswers++;
+
             } else {
-                message.innerHTML = "Неправильно. Попробуй ещё раз!";
+
+                message.innerHTML = "Неправильно. Попробуй изучить урок ещё раз.";
+
                 message.style.color = "red";
+
             }
+
+            // Обновляем результат теста
+
+            document.getElementById("score").innerHTML =
+                "Твой результат: " + correctAnswers + " / 5";
+
         }
+
     </script>
 
 </body>
 </html>
+
+
+   
+    
